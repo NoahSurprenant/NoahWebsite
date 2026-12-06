@@ -23,6 +23,7 @@
             "assets": [
               "src/favicon.ico",
               "src/pgp.asc",
+              "src/pgp.html",
               "src/assets",
               {
                 "glob": "*.json",

@@ -25,7 +25,7 @@ describe('TerminalThemeComponent', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.name')?.textContent).toBe('Noah Surprenant');
     expect(Array.from(el.querySelectorAll('.links a')).map(a => a.getAttribute('aria-label')))
-      .toEqual(['LinkedIn', 'GitHub', 'Email', 'Resume (PDF)', 'PGP key']);
+      .toEqual(['LinkedIn', 'GitHub', 'Email', 'Resume (PDF)']);
     expect(el.querySelector('input')).toBeTruthy();
   });
 
@@ -101,6 +101,7 @@ describe('TerminalThemeComponent commands', () => {
     expect(output('exit')).toContain('There is no escape');
     expect(output('xdg-open email')).toBe('Opening Email...');
     expect(output('echo hello   world')).toBe('hello world');
+    expect(output('pgp')).toBe("OpenPGP key 54C2 B9FA 247E 3A29 714A  B972 2222 22F4 81E2 42DF\nWhat it's for, and how to use it:\nnoahsurprenant.com/pgp\nThe accounts it proves are mine:\nkeyoxide.org/54C2B9FA...");
     expect(output('')).toBe('');
     expect(output('theme vaporwave')).toBe('theme: vaporwave: unknown theme');
   });

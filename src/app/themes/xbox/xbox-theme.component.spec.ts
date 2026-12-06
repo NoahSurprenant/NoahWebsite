@@ -158,7 +158,7 @@ describe('XboxThemeComponent', () => {
     expect(document.activeElement).toBe(links[1]);
     press('ArrowUp');
     press('ArrowUp');
-    expect(document.activeElement).toBe(links[links.length - 1]);
+    expect(document.activeElement).toBe(links[3]);
     // Other keys are left alone
     expect(press('Enter')).toBe(true);
     el.remove();

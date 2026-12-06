@@ -5,7 +5,7 @@ import { expect, Page, test } from '@playwright/test';
 //
 // The server (e2e/serve.mjs) sends the enforced CSP from netlify.toml.
 
-const ICON_LINKS = ['LinkedIn', 'GitHub', 'Email', 'Resume (PDF)', 'PGP key'];
+const ICON_LINKS = ['LinkedIn', 'GitHub', 'Email', 'Resume (PDF)'];
 
 /** Collects everything that should make the test fail, from the moment the page starts loading. */
 async function watchForProblems(page: Page, origin: string) {

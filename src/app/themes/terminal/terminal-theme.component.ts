@@ -6,7 +6,7 @@ import { Cat } from './cat';
 import { Day, findRepo, GithubData, GithubLoader } from './github';
 import { KeyboardComponent } from './keyboard.component';
 import { RidgeComponent } from './ridge.component';
-import { complete, contribSummary, HELP, LOGO, neofetch, repoCard, SHAREABLE } from './shell';
+import { complete, contribSummary, HELP, KEYOXIDE, LOGO, neofetch, PGP_FINGERPRINT, repoCard, SHAREABLE } from './shell';
 import { loadVisitors, short, sparkline } from './visitors';
 
 export type Line =
@@ -232,6 +232,12 @@ export class TerminalThemeComponent {
         break;
       case 'echo':
         text(args.join(' '));
+        break;
+      case 'pgp':
+        text(`OpenPGP key ${PGP_FINGERPRINT}\nWhat it's for, and how to use it:`);
+        out.push({ kind: 'link', href: '/pgp', text: 'noahsurprenant.com/pgp' });
+        text('The accounts it proves are mine:');
+        out.push({ kind: 'link', href: KEYOXIDE, text: 'keyoxide.org/54C2B9FA...' });
         break;
       default:
         text(`bash: ${command}: command not found. Type 'help' for the commands.`);
