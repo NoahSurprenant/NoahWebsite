@@ -17,7 +17,7 @@ Each theme is a component under `src/app/themes/` that draws the whole page from
 
 ## PGP key
 
-`src/pgp.asc` is my OpenPGP public key, served as plain text at `/pgp.asc`. `src/pgp.html` (`/pgp`) is a plain page with its fingerprint, the Keyoxide profile and how to use it. Only the terminal theme links to it, through its `pgp` command; the other themes don't mention it.
+`src/pgp.asc` is my OpenPGP public key, served as plain text at `/pgp.asc`. `src/pgp.html` (`/pgp`) is a plain page with its fingerprint, the Keyoxide profile and how to use it, and a form that encrypts a message to the key in the browser (OpenPGP.js, served from `assets/openpgp/`; `src/pgp-form.js`) and opens it in the visitor's email app. Nothing typed there is sent anywhere by the page; `e2e/pgp.spec.ts` checks the result is encrypted to the key. Only the terminal theme links to it, through its `pgp` command; the other themes don't mention it.
 
 ## Development
 
