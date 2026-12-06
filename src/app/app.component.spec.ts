@@ -15,7 +15,7 @@ class SkyrimLoadingStubComponent {
 // jsdom has no ResizeObserver, which the Skyrim theme measures its caption with
 const stubResizeObserver = () => vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
 
-const LINK_NAMES = ['LinkedIn', 'GitHub', 'Email', 'Resume (PDF)'];
+const LINK_NAMES = ['LinkedIn', 'GitHub', 'Email', 'Resume (PDF)', 'PGP key'];
 
 describe('AppComponent', () => {
   beforeEach(async () => {
@@ -51,7 +51,7 @@ describe('AppComponent', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.name')?.textContent).toContain('Noah Surprenant');
-    expect(compiled.querySelectorAll('.list a').length).toBe(4);
+    expect(compiled.querySelectorAll('.list a').length).toBe(5);
     expect(compiled.querySelector('.scene-placeholder')).toBeTruthy();
     expect(compiled.querySelector('app-skyrim-loading')).toBeNull();
   });

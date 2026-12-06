@@ -25,7 +25,7 @@ describe('TerminalThemeComponent', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.name')?.textContent).toBe('Noah Surprenant');
     expect(Array.from(el.querySelectorAll('.links a')).map(a => a.getAttribute('aria-label')))
-      .toEqual(['LinkedIn', 'GitHub', 'Email', 'Resume (PDF)']);
+      .toEqual(['LinkedIn', 'GitHub', 'Email', 'Resume (PDF)', 'PGP key']);
     expect(el.querySelector('input')).toBeTruthy();
   });
 

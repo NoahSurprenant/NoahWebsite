@@ -21,7 +21,7 @@ describe('MechaThemeComponent', () => {
     expect(el.querySelector('app-title-card h1')).toBeTruthy();
     expect(el.querySelector('app-hud .timer')).toBeTruthy();
     expect(Array.from(el.querySelectorAll('.console a span')).map(s => s.textContent))
-      .toEqual(['LinkedIn', 'GitHub', 'Email', 'Resume']);
+      .toEqual(['LinkedIn', 'GitHub', 'Email', 'Resume', 'PGP key']);
     expect(el.querySelectorAll('.grid i').length).toBe(12);
   });
 
