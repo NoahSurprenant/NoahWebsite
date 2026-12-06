@@ -51,7 +51,7 @@ for (const [device, width, height] of SIZES) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width, height });
     await page.goto('/?theme=terminal');
-    await expect(page.locator('.links a')).toHaveCount(4);
+    await expect(page.locator('.links a')).toHaveCount(5);
     const problems: string[] = [];
     for (const [index, [label, step]] of STEPS.entries()) {
       await step(page);

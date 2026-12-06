@@ -160,6 +160,12 @@
     .console fa-icon { font-size: 20px; }
 }
 
+/* Portrait phones, where the console spans the screen: the hexagons share its width, up to 72px
+   each (a 360px phone has room for five at about 58px) */
+@media (max-width: 600px) {
+    .console a { flex: 1 1 0; width: auto; min-width: 0; max-width: 72px; }
+}
+
 /* Short windows (small laptops, a browser not maximised): less room around everything, and the
    card sized by height too with long titles in wider lines, so the links stay clear of the banner */
 @media (max-height: 719px) and (min-aspect-ratio: 1/1) {
