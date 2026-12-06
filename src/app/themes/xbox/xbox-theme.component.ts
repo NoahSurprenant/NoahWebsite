@@ -27,8 +27,8 @@ const TAP_SPIN = 2.5;
 export class XboxThemeComponent implements AfterViewInit, OnDestroy {
   protected readonly name = NAME;
   protected readonly links = LINKS;
-  // How far each item bows out to follow the orb: the middle two most
-  protected readonly arc = [0, 1, 1, 0];
+  // How far each item bows out to follow the orb: the middle one most
+  protected readonly arc = [0, 1, 1.3, 1, 0];
   private readonly dashboard = viewChild.required<ElementRef<HTMLElement>>('dashboard');
   private readonly backdrop = viewChild.required<ElementRef<HTMLElement>>('backdrop');
   private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');

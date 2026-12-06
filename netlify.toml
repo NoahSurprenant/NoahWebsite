@@ -67,3 +67,11 @@
   for = "/favicon.ico"
   [headers.values]
     Cache-Control = "public, max-age=300, must-revalidate"
+
+# The OpenPGP public key: plain text so it opens in the browser (phones too) instead of downloading, and revalidated
+# so a renewed or re-signed key shows up within five minutes.
+[[headers]]
+  for = "/pgp.asc"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=300, must-revalidate"
