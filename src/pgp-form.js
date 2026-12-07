@@ -19,12 +19,21 @@ const mail = $('pgp-mail');
 const tooLong = $('pgp-too-long');
 const status = $('pgp-status');
 
-// Checked against the fingerprint on the page, so a wrong or swapped file is never used
+// Checked against the fingerprint here, so a wrong or stale /pgp.asc is never used. (It can't guard against the site
+// itself being changed: whoever could change the key file could change this script too.)
 const key = fetch('/pgp.asc')
   .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status}`))))
   .then((armoredKey) => readKey({ armoredKey }))
   .then((k) => (k.getFingerprint() === FINGERPRINT ? k : Promise.reject(new Error('the key file does not match the fingerprint'))));
 
+// Said straight away rather than on Encrypt; the submit handler still awaits `key` and reports it again
+key.catch((e) => {
+  button.disabled = true;
+  status.textContent = `Can't load my key (${e.message}). Use your own email app or a terminal, below.`;
+});
+
+// Only reached once OpenPGP.js has loaded
+$('pgp-unavailable').hidden = true;
 $('pgp-form').hidden = false;
 
 $('pgp-form').addEventListener('submit', async (event) => {

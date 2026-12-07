@@ -57,3 +57,44 @@ test('the /pgp form encrypts in the browser and hands the result to the email ap
 
   expect(problems).toEqual([]);
 });
+
+test('without OpenPGP.js the /pgp page says so instead of showing an empty form', async ({ page }) => {
+  await page.route('**/assets/openpgp/openpgp.min.mjs', route => route.abort());
+  await page.goto('/pgp.html');
+  await expect(page.locator('#pgp-unavailable')).toBeVisible();
+  await expect(page.locator('#pgp-form')).toBeHidden();
+});
+
+test('a key that will not load is reported as soon as the /pgp page opens', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.route('**/pgp.asc', route => route.fulfill({ status: 404, body: '' }));
+  await page.goto('/pgp.html');
+  await expect(page.getByRole('status')).toHaveText("Can't load my key (HTTP 404). Use your own email app or a terminal, below.");
+  await expect(page.getByRole('button', { name: 'Encrypt' })).toBeDisabled();
+  await expect(page.locator('#pgp-unavailable')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+// The fingerprint and key IDs are written out in several files. All of them have to match the key itself.
+test('every copy of the fingerprint matches src/pgp.asc', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { readKey } = await import('openpgp');
+  const key = await readKey({ armoredKey: await readFile('src/pgp.asc', 'utf8') });
+  const fpr = key.getFingerprint();
+  const upper = fpr.toUpperCase();
+  const grouped = upper.match(/.{4}/g)!;
+  const spaced = `${grouped.slice(0, 5).join(' ')}  ${grouped.slice(5).join(' ')}`;
+  const keyoxide = `https://keyoxide.org/${upper}`;
+
+  expect((await key.getEncryptionKey()).getKeyID().toHex()).toBe(ENCRYPTION_KEY_ID);
+  expect(await readFile('src/pgp-form.js', 'utf8')).toContain(`const FINGERPRINT = '${fpr}';`);
+  const html = await readFile('src/pgp.html', 'utf8');
+  expect(html).toContain(`${grouped.slice(0, 5).join(' ')}<br>${grouped.slice(5).join(' ')}`);
+  expect(html).toContain(keyoxide);
+  expect(html).toContain(`search?q=${upper}`);
+  const shell = await readFile('src/app/themes/terminal/shell.ts', 'utf8');
+  expect(shell).toContain(`PGP_FINGERPRINT = '${spaced}'`);
+  expect(shell).toContain(`KEYOXIDE = '${keyoxide}'`);
+  expect(await readFile('src/pgp.asc', 'utf8')).toContain(`Comment: Fingerprint: ${spaced}`);
+});
