@@ -176,6 +176,8 @@ input.hidden {
 }
 
 .url {
+    display: block;
+    width: fit-content;
     color: #5cc8ff;
 }
 

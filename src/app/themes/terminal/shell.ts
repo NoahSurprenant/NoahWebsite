@@ -5,11 +5,15 @@ import { Day, GithubData, Repo, total, weeks } from './github';
 /** Every command, for tab completion. Aliases are left out so a Tab doesn't stop at a choice of two. */
 export const COMMANDS = [
   'help', 'whoami', 'ls', 'open', 'theme', 'neofetch', 'fetch', 'contrib', 'pet', 'history', 'clear', 'echo',
-  'sudo', 'exit', 'vim',
+  'sudo', 'exit', 'vim', 'pgp',
 ] as const;
 
 /** Commands that can be sent as a link (#neofetch, #fetch%20Headhunter): they only print. */
-export const SHAREABLE = new Set(['whoami', 'ls', 'dir', 'neofetch', 'fetch', 'contrib', 'help']);
+export const SHAREABLE = new Set(['whoami', 'ls', 'dir', 'neofetch', 'fetch', 'contrib', 'help', 'pgp']);
+
+/** The OpenPGP key: /pgp.asc is the key itself, /pgp says what it's for and how to use it */
+export const PGP_FINGERPRINT = '54C2 B9FA 247E 3A29 714A  B972 2222 22F4 81E2 42DF';
+export const KEYOXIDE = 'https://keyoxide.org/54C2B9FA247E3A29714AB972222222F481E242DF';
 
 export const HELP = `Commands:
   whoami          who this site belongs to
@@ -18,6 +22,7 @@ export const HELP = `Commands:
   neofetch        the GitHub profile at a glance
   fetch <repo>    one repo: what it is, its languages
   contrib         a year of commits, as a landscape
+  pgp             my OpenPGP key, and how to use it
   pet [off|on]    the cat on the keyboard
   theme [name]    list the themes, or switch: ${THEMES.map(t => t.id).join(', ')}
   history         what you typed

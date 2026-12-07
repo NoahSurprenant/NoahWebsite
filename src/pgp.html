@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PGP key - Noah Surprenant</title>
+  <meta name="description" content="Noah Surprenant's OpenPGP key: its fingerprint, the accounts it proves, and how to send an encrypted email or check a signature.">
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+      max-width: 44rem;
+      background: #000;
+      color: #ddd;
+      font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; color: #fff; }
+    h2 { margin: 40px 0 8px; font-size: 1.1rem; color: #fff; }
+    a { color: #8cb4ff; }
+    code, pre { font: 0.9em/1.5 ui-monospace, Menlo, Consolas, monospace; }
+    .fingerprint { display: block; margin: 16px 0; font-size: 1.05rem; color: #fff; word-spacing: 0.15em; overflow-wrap: anywhere; }
+    pre { margin: 8px 0; padding: 12px 14px; overflow-x: auto; background: #111; border: 1px solid #333; border-radius: 6px; }
+    ol, ul { padding-left: 1.3em; }
+    li { margin: 4px 0; }
+    .back { display: inline-block; margin-top: 48px; }
+    label { display: block; margin: 16px 0 6px; color: #fff; }
+    textarea { box-sizing: border-box; width: 100%; padding: 10px 12px; background: #111; color: #eee; border: 1px solid #444; border-radius: 6px; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    #pgp-output { font: 0.8em/1.4 ui-monospace, Menlo, Consolas, monospace; color: #bbb; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    button, .button { display: inline-block; min-height: 44px; padding: 10px 18px; box-sizing: border-box; border: 1px solid #8cb4ff; border-radius: 6px; background: #8cb4ff; color: #000; font: 600 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-decoration: none; cursor: pointer; }
+    .secondary { background: transparent; color: #8cb4ff; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    .note { color: #999; font-size: 0.9em; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>My PGP key</h1>
+    <p>An OpenPGP key lets you send me email that only I can read, and check that something signed by me really came from me.</p>
+
+    <code class="fingerprint">54C2 B9FA 247E 3A29 714A<br>B972 2222 22F4 81E2 42DF</code>
+
+    <ul>
+      <li><a href="/pgp.asc">Download the key</a> (pgp.asc)</li>
+      <li><a href="https://keyoxide.org/54C2B9FA247E3A29714AB972222222F481E242DF">Keyoxide</a>: the accounts and sites this key proves are mine</li>
+      <li>Also on <a href="https://keys.openpgp.org/search?q=54C2B9FA247E3A29714AB972222222F481E242DF">keys.openpgp.org</a> and <a href="https://github.com/NoahSurprenant.gpg">GitHub</a></li>
+    </ul>
+
+    <p>Wherever you get it, check that its fingerprint matches the one above.</p>
+
+    <h2>Send me an encrypted email</h2>
+    <p>The easy way: write it here. Your browser encrypts it with my key, then you send it from your own email app. Nothing you type is sent anywhere by this page.</p>
+    <!-- Up until pgp-form.mjs has loaded OpenPGP.js, so it has to read right both while loading and when it never will
+         (no JavaScript, an old browser, a missing file) -->
+    <p id="pgp-unavailable" class="note">Loading the form... If it doesn't appear, your browser can't run it: use your own email app or a terminal, below.</p>
+    <form id="pgp-form" hidden>
+      <label for="pgp-message">Message</label>
+      <textarea id="pgp-message" rows="8"></textarea>
+      <p class="note">An email's subject line can't be encrypted, so the subject will just say "Encrypted message". Put what it's about in the message.</p>
+      <button id="pgp-encrypt" type="submit">Encrypt</button>
+      <p id="pgp-status" class="note" role="status" aria-live="polite"></p>
+      <div id="pgp-result" hidden>
+        <label for="pgp-output">Encrypted, and safe to send</label>
+        <textarea id="pgp-output" rows="8" readonly></textarea>
+        <div class="actions">
+          <a id="pgp-mail" class="button" href="mailto:noah.surprenant@gmail.com">Open email</a>
+          <button id="pgp-copy" class="secondary" type="button">Copy</button>
+        </div>
+        <p id="pgp-too-long" class="note" hidden>This is too long to fill into the email for you. Tap Copy, then Open email and paste it in as the message.</p>
+      </div>
+    </form>
+
+    <p>Or with your own email app:</p>
+    <ol>
+      <li>Import the key into your email app. Proton Mail, Thunderbird and most PGP apps can import <code>pgp.asc</code>, or find it by my email address on keys.openpgp.org.</li>
+      <li>Turn on encryption for the message and send it as usual.</li>
+    </ol>
+    <p>Or from a terminal:</p>
+    <pre>gpg --import pgp.asc
+gpg --armor --encrypt \
+    -r noah.surprenant@gmail.com \
+    message.txt</pre>
+    <p>That makes <code>message.txt.asc</code>; paste it into an email.</p>
+
+    <h2>Check something I signed</h2>
+    <pre>gpg --import pgp.asc
+gpg --verify message.txt.asc</pre>
+    <p>A good signature names this key's fingerprint. If the message was changed after I signed it, the check fails.</p>
+
+    <a class="back" href="/">noahsurprenant.com</a>
+    <p class="note">The form uses <a href="https://openpgpjs.org/">OpenPGP.js</a> (<a href="/assets/openpgp/LICENSE">LGPL-3.0</a>), served from this site.</p>
+  </main>
+  <script type="module" src="/assets/pgp/pgp-form.mjs"></script>
+</body>
+</html>

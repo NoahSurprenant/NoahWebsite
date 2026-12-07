@@ -67,3 +67,25 @@
   for = "/favicon.ico"
   [headers.values]
     Cache-Control = "public, max-age=300, must-revalidate"
+
+# The OpenPGP public key: plain text so it opens in the browser (phones too) instead of downloading, and revalidated
+# so a renewed or re-signed key shows up within five minutes.
+[[headers]]
+  for = "/pgp.asc"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+# The /pgp page's form (assets/pgp/) and OpenPGP.js (assets/openpgp/). Browsers only run a module script sent as
+# JavaScript, so say so for .mjs rather than rely on the host knowing the extension. Both sit under /assets/ on
+# purpose: their names don't change with their contents, so they need its five-minute revalidation, not the
+# year-long immutable cache "/*.js" gives the hashed bundles.
+[[headers]]
+  for = "/assets/openpgp/*.mjs"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"
+
+[[headers]]
+  for = "/assets/pgp/*.mjs"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"

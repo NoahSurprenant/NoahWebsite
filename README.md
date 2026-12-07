@@ -15,6 +15,10 @@ The cog in the top-left corner switches theme. A pick is remembered (localStorag
 
 Each theme is a component under `src/app/themes/` that draws the whole page from the shared name and links in `src/app/links.ts`. To add one: create the component, add it to `THEMES` in `src/app/themes/themes.ts` and to the `@switch` in `app.component.html`, give the cog its colours under `[data-theme="..."]` in `src/styles.css`, and add it to `LAYOUT` in `e2e/smoke.spec.ts` and to the screenshot uploads in `.github/workflows/ci.yml`.
 
+## PGP key
+
+`src/pgp.asc` is my OpenPGP public key, served as plain text at `/pgp.asc`. `src/pgp.html` (`/pgp`) is a plain page with its fingerprint, the Keyoxide profile and how to use it, and a form that encrypts a message to the key in the browser (OpenPGP.js, served from `assets/openpgp/`; `src/assets/pgp/pgp-form.mjs`, under `/assets/` so it gets the five-minute cache rather than the hashed bundles' year) and opens it in the visitor's email app. Nothing typed there is sent anywhere by the page; `e2e/pgp.spec.ts` checks the result is encrypted to the key. Only the terminal theme links to it, through its `pgp` command; the other themes don't mention it.
+
 ## Development
 
 Requires Node 24 (Angular 22 needs `^22.22.3 || ^24.15.0`).
