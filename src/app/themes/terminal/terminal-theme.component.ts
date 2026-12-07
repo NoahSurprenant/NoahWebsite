@@ -235,7 +235,7 @@ export class TerminalThemeComponent {
         break;
       case 'pgp':
         text(`OpenPGP key ${PGP_FINGERPRINT}\nWhat it's for, and how to use it:`);
-        out.push({ kind: 'link', href: '/pgp', text: 'noahsurprenant.com/pgp' });
+        out.push({ kind: 'link', href: '/pgp.html', text: 'noahsurprenant.com/pgp' });
         text('The accounts it proves are mine:');
         out.push({ kind: 'link', href: KEYOXIDE, text: 'keyoxide.org/54C2B9FA...' });
         break;

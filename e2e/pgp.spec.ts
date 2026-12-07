@@ -73,7 +73,31 @@ test('a key that will not load is reported as soon as the /pgp page opens', asyn
   await expect(page.getByRole('status')).toHaveText("Can't load my key (HTTP 404). Use your own email app or a terminal, below.");
   await expect(page.getByRole('button', { name: 'Encrypt' })).toBeDisabled();
   await expect(page.locator('#pgp-unavailable')).toBeHidden();
+  // Typing doesn't clear it: Encrypt stays off with the reason still showing
+  await page.getByLabel('Message', { exact: true }).fill('Hello');
+  await expect(page.getByRole('status')).toHaveText("Can't load my key (HTTP 404). Use your own email app or a terminal, below.");
+  await expect(page.getByRole('button', { name: 'Encrypt' })).toBeDisabled();
   expect(errors).toEqual([]);
+});
+
+test('a key that fails while Encrypt is waiting for it leaves Encrypt off', async ({ page }) => {
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/pgp.asc', async route => { await held; await route.fulfill({ status: 404, body: '' }); });
+  await page.goto('/pgp.html');
+  await page.getByLabel('Message', { exact: true }).fill('Hello');
+  await page.getByRole('button', { name: 'Encrypt' }).click();
+  await expect(page.getByRole('status')).toHaveText('Encrypting...');
+  release();
+  await expect(page.getByRole('status')).toHaveText("Can't load my key (HTTP 404). Use your own email app or a terminal, below.");
+  await expect(page.getByRole('button', { name: 'Encrypt' })).toBeDisabled();
+});
+
+test('the terminal theme links to the /pgp page, which exists', async ({ page }) => {
+  await page.goto('/?theme=terminal#pgp');
+  const link = page.getByRole('link', { name: 'noahsurprenant.com/pgp' });
+  const href = (await link.getAttribute('href'))!;
+  expect((await page.request.get(href)).status()).toBe(200);
 });
 
 // The fingerprint and key IDs are written out in several files. All of them have to match the key itself.
@@ -88,7 +112,7 @@ test('every copy of the fingerprint matches src/pgp.asc', async () => {
   const keyoxide = `https://keyoxide.org/${upper}`;
 
   expect((await key.getEncryptionKey()).getKeyID().toHex()).toBe(ENCRYPTION_KEY_ID);
-  expect(await readFile('src/pgp-form.js', 'utf8')).toContain(`const FINGERPRINT = '${fpr}';`);
+  expect(await readFile('src/assets/pgp/pgp-form.mjs', 'utf8')).toContain(`const FINGERPRINT = '${fpr}';`);
   const html = await readFile('src/pgp.html', 'utf8');
   expect(html).toContain(`${grouped.slice(0, 5).join(' ')}<br>${grouped.slice(5).join(' ')}`);
   expect(html).toContain(keyoxide);

@@ -53,8 +53,9 @@
 
     <h2>Send me an encrypted email</h2>
     <p>The easy way: write it here. Your browser encrypts it with my key, then you send it from your own email app. Nothing you type is sent anywhere by this page.</p>
-    <!-- Shown until pgp-form.js has loaded OpenPGP.js: no JavaScript, an old browser, or a missing file all leave it up -->
-    <p id="pgp-unavailable" class="note">The form needs JavaScript and a current browser. You can still use your own email app or a terminal, below.</p>
+    <!-- Up until pgp-form.mjs has loaded OpenPGP.js, so it has to read right both while loading and when it never will
+         (no JavaScript, an old browser, a missing file) -->
+    <p id="pgp-unavailable" class="note">Loading the form... If it doesn't appear, your browser can't run it: use your own email app or a terminal, below.</p>
     <form id="pgp-form" hidden>
       <label for="pgp-message">Message</label>
       <textarea id="pgp-message" rows="8"></textarea>
@@ -92,6 +93,6 @@ gpg --verify message.txt.asc</pre>
     <a class="back" href="/">noahsurprenant.com</a>
     <p class="note">The form uses <a href="https://openpgpjs.org/">OpenPGP.js</a> (<a href="/assets/openpgp/LICENSE">LGPL-3.0</a>), served from this site.</p>
   </main>
-  <script type="module" src="/pgp-form.js"></script>
+  <script type="module" src="/assets/pgp/pgp-form.mjs"></script>
 </body>
 </html>

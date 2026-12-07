@@ -24,7 +24,6 @@
               "src/favicon.ico",
               "src/pgp.asc",
               "src/pgp.html",
-              "src/pgp-form.js",
               {
                 "glob": "*.min.mjs",
                 "input": "node_modules/openpgp/dist/lightweight",

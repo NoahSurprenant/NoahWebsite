@@ -26,10 +26,13 @@ const key = fetch('/pgp.asc')
   .then((armoredKey) => readKey({ armoredKey }))
   .then((k) => (k.getFingerprint() === FINGERPRINT ? k : Promise.reject(new Error('the key file does not match the fingerprint'))));
 
-// Said straight away rather than on Encrypt; the submit handler still awaits `key` and reports it again
+// Said straight away rather than on Encrypt, and kept: Encrypt stays off and the message stays up from then on
+let keyError;
+const keyFailed = (e) => `Can't load my key (${e.message}). Use your own email app or a terminal, below.`;
 key.catch((e) => {
+  keyError = e;
   button.disabled = true;
-  status.textContent = `Can't load my key (${e.message}). Use your own email app or a terminal, below.`;
+  status.textContent = keyFailed(e);
 });
 
 // Only reached once OpenPGP.js has loaded
@@ -56,16 +59,16 @@ $('pgp-form').addEventListener('submit', async (event) => {
     result.hidden = false;
     status.textContent = 'Encrypted. Only I can read it now.';
   } catch (e) {
-    status.textContent = `Could not encrypt: ${e.message}`;
+    status.textContent = keyError ? keyFailed(keyError) : `Could not encrypt: ${e.message}`;
   } finally {
-    button.disabled = false;
+    button.disabled = Boolean(keyError);
   }
 });
 
 // Editing the message again means the encrypted copy is out of date
 message.addEventListener('input', () => {
   result.hidden = true;
-  status.textContent = '';
+  if (!keyError) status.textContent = '';
 });
 
 $('pgp-copy').addEventListener('click', async () => {

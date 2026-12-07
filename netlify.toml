@@ -76,9 +76,16 @@
     Content-Type = "text/plain; charset=utf-8"
     Cache-Control = "public, max-age=300, must-revalidate"
 
-# OpenPGP.js, for the /pgp page's form. Browsers only run a module script sent as JavaScript, so say so
-# for .mjs rather than rely on the host knowing the extension.
+# The /pgp page's form (assets/pgp/) and OpenPGP.js (assets/openpgp/). Browsers only run a module script sent as
+# JavaScript, so say so for .mjs rather than rely on the host knowing the extension. Both sit under /assets/ on
+# purpose: their names don't change with their contents, so they need its five-minute revalidation, not the
+# year-long immutable cache "/*.js" gives the hashed bundles.
 [[headers]]
   for = "/assets/openpgp/*.mjs"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"
+
+[[headers]]
+  for = "/assets/pgp/*.mjs"
   [headers.values]
     Content-Type = "text/javascript; charset=utf-8"
