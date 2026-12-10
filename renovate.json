@@ -9,6 +9,12 @@
   "schedule": [
     "* 0-5 1 * *"
   ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "* 0-5 1 * *"
+    ]
+  },
   "packageRules": [
     {
       "description": "Everything goes into one PR, majors included",
@@ -54,6 +60,13 @@
         "major"
       ],
       "enabled": false
+    },
+    {
+      "description": "The lock file refresh goes first: Renovate sorts it last, so the hourly PR limit would use up the monthly window before it",
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "prPriority": 1
     }
   ]
 }
