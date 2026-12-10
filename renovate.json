@@ -9,6 +9,12 @@
   "schedule": [
     "* 0-5 1 * *"
   ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "* 0-5 1 * *"
+    ]
+  },
   "packageRules": [
     {
       "description": "Everything goes into one PR, majors included",
