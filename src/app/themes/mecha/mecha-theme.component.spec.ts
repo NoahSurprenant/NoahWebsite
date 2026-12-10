@@ -37,9 +37,12 @@ describe('MechaThemeComponent', () => {
       // cell per row, every other column half a cell higher
       const col = parseFloat(cell.style.left) / 39;
       expect(Number.isInteger(col)).toBe(true);
-      const centre = (parseFloat(cell.style.top) + height / 2) / height;
-      const row = centre - 0.5 + (col % 2) / 2;
-      expect(row).toBeCloseTo(Math.round(row), 6);
+      const offset = (col % 2) / 2;
+      const row = Math.round(parseFloat(cell.style.top) / height + offset);
+      // Styles can read back rounded, so put the whole cell's position through a style too
+      const whole = document.createElement('i');
+      whole.style.top = `${(row - offset) * height}px`;
+      expect(cell.style.top).toBe(whole.style.top);
     }
   });
 
