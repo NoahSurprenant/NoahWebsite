@@ -1,3 +1,7 @@
+// A made-up event doesn't press a real pointer, so jsdom, like a browser, throws when asked to
+// capture one it doesn't know, or to capture for an element that isn't on the page
+HTMLElement.prototype.setPointerCapture = () => {};
+
 /**
  * A pointer event at the given spot and time. The time is set by hand: jsdom stamps events with
  * the real clock, and gestures care how long a press lasted.
